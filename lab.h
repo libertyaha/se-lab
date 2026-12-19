@@ -5,7 +5,7 @@
 #include <string>
 
 inline double divide(double a, double b) {
-    if (b == 0.0) throw std::domain_error("Ділення на нуль");
+    if (b == 0.0) throw std::domain_error("Division by zero");
     return a / b;
 }
 template <class F> double sum(int from, int to, F f) {
@@ -20,8 +20,8 @@ template <class F> double product(int from, int to, F f) {
 }
 
 inline void checkValidParams(int variant, int n) {
-    if (variant < 1 || variant > 12) throw std::invalid_argument("Варіант має бути від 1 до 12");
-    if (n < 1 || n > 100) throw std::invalid_argument("n має бути від 1 до 100");
+    if (variant < 1 || variant > 12) throw std::invalid_argument("Variant must be 1..12");
+    if (n < 1 || n > 100) throw std::invalid_argument("n must be 1..100");
 }
 
 // Перетворює рядок на число; зайві символи вважаються помилкою
@@ -29,7 +29,7 @@ template <class T> T checkValidInput(const std::string& text) {
     std::istringstream in(text);
     T value;
     if (!(in >> value) || !(in >> std::ws).eof())
-        throw std::invalid_argument("Некоректне введення: " + text);
+        throw std::invalid_argument("Invalid input: " + text);
     return value;
 }
 
@@ -74,6 +74,6 @@ inline double calculate(int v, double x, int n) {
         : sum(0, n - 1, [&](int i) { return product(0, n - 1, [&](int j) { return x + 1.0 * i * i + j; }); });
         break;
     }
-    if (!std::isfinite(y)) throw std::overflow_error("Результат завеликий");
+    if (!std::isfinite(y)) throw std::overflow_error("Result is too large");
     return y;
 }
