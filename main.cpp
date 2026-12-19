@@ -4,7 +4,7 @@
 #endif
 #include "lab.h"
 
-const int VARIANT = 3; // <-- ВПИШІТЬ СВІЙ НОМЕР ВАРІАНТА (1..12)
+const int VARIANT = 3; 
 
 template <class T> T read(const char* prompt) {
     std::cout << prompt;
